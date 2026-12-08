@@ -1,0 +1,43 @@
+{
+  "arch": "qwen4exp_q4_lite",
+  "host": "127.0.0.1",
+  "port": 18080,
+  "model_name": "qwen4-35b-a3b-cyber-q8_0",
+  "gpu": [0, 1],
+  "layer_split": "auto",
+  "exe": "component:strata-q4-lite",
+  "thinking": "on",
+  "effort": "high",
+  "drafting": "off",
+  "loop_direct_t1": true,
+  "qwen4_mtp_mode": "on",
+  "qwen4_mtp_spec": 3,
+  "qwen4_loop": "./models/Qwen4-35B-A3B-Loop.safetensors",
+  "qwen4_mtp": "./models/mtp-rt",
+  "tokenizer": "./packs/qwen4-35b-a3b-cyber-q8_0/tokenizer",
+  "args": [
+    "--pack", "./packs/qwen4-35b-a3b-cyber-q8_0",
+    "--native", "./models/trunk40-cyber-q8_0.gguf",
+    "--native-dense-gguf", "./models/trunk40-cyber-q8_0.gguf",
+    "--ple-gguf", "./models/Qwen4-35B-A3B-Cyber-Q8_0-00001-of-00002.gguf",
+    "--expert-profile", "./models/expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--vram-reserve-mib", "512",
+    "--kv", "int8",
+    "--loop-adapter", "./models/Qwen4-35B-A3B-Loop.safetensors",
+    "--loop-passes", "2",
+    "--loop-coda", "universal",
+    "--vision",
+    "--spec", "2",
+    "--max-context", "262144",
+    "--kv-resident", "4096"
+  ],
+  "vision": {
+    "mmproj": "./models/mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "model": "./models/trunk40-cyber-q8_0.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 16
+  }
+}
