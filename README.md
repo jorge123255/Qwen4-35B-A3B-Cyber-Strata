@@ -4,6 +4,8 @@ Pack recipe that turns [sergiogmn/Qwen4-35B-A3B-Cyber-GGUF](https://huggingface.
 
 The published Cyber files are llama.cpp / tintero GGUF. They will not load as-is on `strata-q4-lite`. This repo is the missing step: follow both shards of the HF 50 GB split, emit a 40-layer trunk, then `iq_pack.py --compat-bf16`.
 
+Also on Hugging Face: [jorge123255/Qwen4-35B-A3B-Cyber-Strata](https://huggingface.co/jorge123255/Qwen4-35B-A3B-Cyber-Strata). Discussion on the Cyber GGUF repo: [sergiogmn/Qwen4-35B-A3B-Cyber-GGUF#1](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF/discussions/1).
+
 Live check on two RTX 3090s, Strata Control **0.1.76**, engine **q4_lite 0.1.76**, NVIDIA FAST (`STRATA_NV_Q4=1`), Loop 2, KV int8, context 262144:
 
 - Model id: `qwen4-35b-a3b-cyber-q8_0`
